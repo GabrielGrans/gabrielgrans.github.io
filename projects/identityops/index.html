@@ -88,6 +88,10 @@
     .io dl{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:11px;font-size:14px;margin:18px 0 0}
     .io dt{color:#8cbbff}.io dd{margin:0;color:#d3dae6}
     @media(max-width:830px){.io .chain,.io .features{grid-template-columns:1fr}.io .chain li:not(:last-child)::after{content:'↓';left:50%;top:auto;bottom:-28px}.io .chain li{padding:12px 14px 12px 52px}.io .chain svg{position:absolute;left:15px;top:18px}.io .chain strong{margin-top:0}.io .rowTitle{align-items:flex-start}.io .choices{gap:6px}.io .choices button{font-size:13px;padding:7px 10px}.io dl{grid-template-columns:1fr;gap:5px}.io dd{margin-bottom:8px}}
+  
+    .gallery-navigation .gallery-thumbnails{overflow-x:auto;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}
+    .gallery-thumbnails::-webkit-scrollbar{display:none}
+    .gallery-thumbnails .gallery-thumb{flex-shrink:0}
   </style>
 </head>
 <body>
@@ -190,6 +194,12 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
     gallery.thumbs.push(thumb);
     slide.querySelector('button').addEventListener('click',()=>openLightbox(gallery,index));
   });
+  function centerThumb(){
+    const strip=thumbsContainer.getBoundingClientRect();
+    const item=gallery.thumbs[active].getBoundingClientRect();
+    thumbsContainer.scrollLeft+=item.left-strip.left+(item.width-strip.width)/2;
+  }
+  new ResizeObserver(centerThumb).observe(thumbsContainer);
   function setSlide(index){
     active=(index+slides.length)%slides.length;
     slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));
@@ -199,6 +209,7 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
     });
     const thumb=gallery.thumbs[active];
     if(thumb)thumbsContainer.scrollLeft=thumb.offsetLeft-gallery.thumbs[0].offsetLeft-(thumbsContainer.clientWidth-thumb.offsetWidth)/2;
+    centerThumb();
     count.textContent=`${active+1} / ${slides.length}`;
   }
   function refreshLabels(){

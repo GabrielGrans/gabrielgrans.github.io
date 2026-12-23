@@ -60,6 +60,40 @@
     .project-page .actions{margin:0 0 24px}
       .gallery-thumbnails{justify-content:flex-start;overflow-x:auto;padding:4px}
     .gallery-thumb{flex:0 0 clamp(48px,8vw,96px);max-width:none}
+  
+
+.fx h2{font-size:clamp(21px,3vw,26px);margin:26px 0 12px}
+.fxBox{border:1px solid #29466e;border-radius:18px;padding:clamp(15px,2.4vw,26px);background:radial-gradient(ellipse at 0 0,#142c50,transparent 75%),#141a24;container-type:inline-size}
+.fxTop{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;color:#bdcce2;font-size:14px}
+.fxTop b{color:#90beff;font-size:12px;letter-spacing:.12em}
+.fxSteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:20px 0}
+.fxSteps button{position:relative;cursor:pointer;text-align:left;background:#101723;border:1px solid #2c405e;color:#c1ccde;border-radius:12px;font:inherit;font-size:14px;line-height:1.5;padding:14px;display:block;transition:background .18s,border-color .18s}
+.fxSteps svg{display:block;color:#79b1ff}
+.fxSteps small{position:absolute;right:14px;top:15px;color:#91bfff;font:600 13px monospace}
+.fx strong{display:block;font-size:16px;color:#f1f5ff;margin:7px 0 3px}
+.fxSteps button[aria-pressed=true]{background:linear-gradient(135deg,#153f78,#102647);border-color:#639fff;box-shadow:0 4px 20px #03163055}
+.fxSteps button:hover,.fxSteps button:focus-visible{outline:2px solid #74afff;outline-offset:2px}
+.fxSteps button:not(:last-child)::after{content:"→";position:absolute;left:100%;width:24px;top:50%;transform:translateY(-50%);text-align:center;font-size:19px;color:#80b4ff}
+#fxResult{color:#c9daef;line-height:1.6;font-size:15px;border-left:3px solid #569dff;padding-left:15px}
+#fxResult strong{margin:0 0 3px;color:#a7cdff}
+@container(max-width:810px){.fxSteps{grid-template-columns:1fr;gap:8px;margin:14px 0}.fxSteps button{padding:9px 34px 9px 48px}.fxSteps svg{position:absolute;left:13px;top:calc(50% - 12px)}.fxSteps strong{margin:0}.fxSteps button:not(:last-child)::after{display:none}.fxSteps small{right:10px}.fxTop{font-size:13px}}
+
+#mid-server{scroll-margin-top:90px}
+.midProof{margin-top:15px;background:#101723;border:1px solid #304969;border-radius:12px;padding:16px;min-width:0}
+.midHead,.midFacts{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.midHead{justify-content:space-between;color:#f3f7ff;font-size:17px}
+.midHead small{color:#a1b6d2;font-size:13px}
+.midFacts{margin:12px 0;font-size:14px}
+.midFacts b{color:#7be6be;background:#10342f;border-radius:20px;padding:3px 9px;margin-left:4px}
+.midFacts b:before{content:'●';font-size:10px;margin-right:5px}
+.midProof summary{color:#a3caff;font-weight:600;cursor:pointer;display:list-item;padding:8px 0}
+.midScroll{overflow:auto;border-radius:6px;margin:6px 0}
+.midScroll img{display:block;width:100%;min-width:1200px;max-width:none;height:auto}
+.midProof a{color:#9cc5ff;font-size:14px}
+
+    .gallery-navigation .gallery-thumbnails{overflow-x:auto;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}
+    .gallery-thumbnails::-webkit-scrollbar{display:none}
+    .gallery-thumbnails .gallery-thumb{flex-shrink:0}
   </style>
 </head>
 <body>
@@ -74,26 +108,30 @@
       <p data-i18n="detail1">O projeto envolveu a criação de automações no Flow Designer e o desenvolvimento da interface web em TypeScript, JavaScript, HTML e CSS.</p>
       <h2 data-i18n="technologies">Tecnologias</h2><div class="taglist"><span class="tag">Microsoft Entra ID</span><span class="tag">ServiceNow MID Server</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
     </div>
-    <h2 data-i18n="galleryTitle">Capturas de tela</h2>
+<section class="fx" id="mid-server"><h2><span data-i18n="fxTitle">Fluxo do processo</span></h2><div class="fxBox"><div class="fxTop"><b data-i18n="fxBadge">LABORATÓRIO IAM</b><span data-i18n="fxHint">Selecione uma etapa para explorar a integração.</span></div><div class="fxSteps"><button type="button" aria-pressed="true" aria-controls="fxResult"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v17h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6"/></svg><small>01</small><strong>ServiceNow</strong><span data-i18n="fxCard0">RITM aprovada</span></button><button type="button" aria-pressed="false" aria-controls="fxResult"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3z M3 14h18v6H3z M7 7h1 M7 17h1"/></svg><small>02</small><strong>MID Server</strong><span data-i18n="fxCard1">Envio autenticado</span></button><button type="button" aria-pressed="false" aria-controls="fxResult"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6"/></svg><small>03</small><strong>FastAPI</strong><span data-i18n="fxCard2">Verificação da aprovação</span></button><button type="button" aria-pressed="false" aria-controls="fxResult"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0"/></svg><small>04</small><strong>PostgreSQL</strong><span data-i18n="fxCard3">Registro da simulação</span></button><button type="button" aria-pressed="false" aria-controls="fxResult"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v17H3z M3 8h18 M7 16v-3m5 3v-5m5 5v-2"/></svg><small>05</small><strong>Flextrix</strong><span data-i18n="fxCard4">Chamados e logs</span></button></div><div id="fxResult" aria-live="polite"><div ><strong data-i18n="fxStep0">Aprovação</strong><span data-i18n="fxText0">O fluxo começa com um item de solicitação (RITM) aprovado no ServiceNow. A aprovação fica vinculada ao pedido de acesso.</span></div><div hidden><strong data-i18n="fxStep1">Envio</strong><span data-i18n="fxText1">No laboratório, o envio é acionado manualmente. O MID Server encaminha a RITM à API do Flextrix por uma chamada autenticada.</span>
+<div class="midProof">
+<div class="midHead"><b>IdentityOps-MID-LAB</b><small data-i18n="midLab">Captura do laboratório</small></div>
+<div class="midFacts"><span>Status <b>Up</b></span><span>Validated <b>Yes</b></span><span>ServiceNow → FastAPI</span></div>
+<details><summary data-i18n="midShow">Visualizar evidência técnica</summary>
+<a href="../../MID-Server-ServiceNow.png" target="_blank" rel="noopener"><div class="midScroll"><img src="../../MID-Server-ServiceNow.png" alt="ServiceNow MID Server · IdentityOps-MID-LAB · Up · Validated"></div><span data-i18n="midOpen">Abrir captura original ↗</span></a></details></div></div><div hidden><strong data-i18n="fxStep2">Validação</strong><span data-i18n="fxText2">A API verifica a evidência de aprovação. O Flextrix consulta usuários, grupos e associações no Microsoft Entra ID via Microsoft Graph.</span></div><div hidden><strong data-i18n="fxStep3">Registro</strong><span data-i18n="fxText3">O banco de dados registra a simulação de acesso para que o analista possa consultar o resultado depois.</span></div><div hidden><strong data-i18n="fxStep4">Auditoria</strong><span data-i18n="fxText4">Na interface, o analista confere o chamado, a evidência de aprovação e os logs da simulação.</span></div></div></div></section>    <h2 data-i18n="galleryTitle">Capturas de tela</h2>
       <div class="gallery-widget" aria-label="Galeria de telas">
         <div class="screenshots" id="flextrixScreenshots">
           <figure class="shot active cover-slide"><button type="button" aria-label="Ampliar capa do projeto"><img src="../../flextrix-identity-access-capa.png" alt="Capa do projeto" width="1920" height="1080"></button><figcaption data-i18n="projectCover">Capa do projeto</figcaption></figure>
-          <figure class="shot"><button type="button" aria-label="Ampliar Página inicial"><img src="../../Flextrix-Identity-Acess-Home.png" alt="Página inicial" loading="lazy"></button><figcaption data-i18n="shot0">Página inicial</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Login"><img src="../../Flextrix-Identity-Acess-Login.png" alt="Login" loading="lazy"></button><figcaption data-i18n="shot1">Login</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Ampliar Página inicial"><img src="../../Flextrix-Identity-Acess-Home.png" alt="Página inicial" loading="lazy"></button><figcaption data-i18n="shot0">Página inicial</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Acessos"><img src="../../Flextrix-Identity-Acess-Acessos.png" alt="Acessos" loading="lazy"></button><figcaption data-i18n="shot2">Acessos</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Grupos do Microsoft Entra ID"><img src="../../Flextrix-Identity-Acess-Grupos-ENTRAID.png" alt="Grupos do Microsoft Entra ID" loading="lazy"></button><figcaption data-i18n="shot3">Grupos do Microsoft Entra ID</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Cadastro demonstrativo de usuários"><img src="../../Flextrix-Identity-Acess-Criação-de-Users.png" alt="Cadastro demonstrativo de usuários" loading="lazy"></button><figcaption data-i18n="shot4">Cadastro demonstrativo de usuários</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Seleção de grupos de acesso"><img src="../../Flextrix-Identity-Acess-Designar-Grupos-de-Acesso.png" alt="Seleção de grupos de acesso" loading="lazy"></button><figcaption data-i18n="shot5">Seleção de grupos de acesso</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Chamados do ServiceNow"><img src="../../Flextrix-Identity-Acess-Chamados.png" alt="Chamados do ServiceNow" loading="lazy"></button><figcaption data-i18n="shot6">Chamados do ServiceNow</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Logs operacionais"><img src="../../Flextrix-Identity-Acess-Logs.png" alt="Logs operacionais" loading="lazy"></button><figcaption data-i18n="shot7">Logs operacionais</figcaption></figure>
-          <figure class="shot"><button type="button" aria-label="Ampliar Fluxo do processo"><img src="../../Arvore-De-Processo.png" alt="Fluxo do processo" loading="lazy"></button><figcaption data-i18n="shot8">Fluxo do processo</figcaption></figure>
-          <figure class="shot"><button type="button" aria-label="Ampliar MID Server do ServiceNow"><img src="../../MID-Server-ServiceNow.png" alt="MID Server do ServiceNow" loading="lazy"></button><figcaption data-i18n="shot9">MID Server do ServiceNow</figcaption></figure>
+
         </div>
         <div class="gallery-navigation">
           <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Tela anterior">‹</button>
           <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Escolher tela"></div>
           <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Próxima tela">›</button>
-          <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 11</span>
+          <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 9</span>
         </div>
       </div>
 
@@ -171,6 +209,12 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
     gallery.thumbs.push(thumb);
     slide.querySelector('button').addEventListener('click',()=>openLightbox(gallery,index));
   });
+  function centerThumb(){
+    const strip=thumbsContainer.getBoundingClientRect();
+    const item=gallery.thumbs[active].getBoundingClientRect();
+    thumbsContainer.scrollLeft+=item.left-strip.left+(item.width-strip.width)/2;
+  }
+  new ResizeObserver(centerThumb).observe(thumbsContainer);
   function setSlide(index){
     active=(index+slides.length)%slides.length;
     slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));
@@ -178,6 +222,7 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
       thumb.classList.toggle('active',i===active);
       thumb.setAttribute('aria-pressed',String(i===active));
     });
+    centerThumb();
     count.textContent=`${active+1} / ${slides.length}`;
   }
   function refreshLabels(){
@@ -241,7 +286,31 @@ document.addEventListener('keydown',event=>{
   if(event.key==='-')setZoom(zoomScale/1.25);
 });
 
+document.querySelectorAll('.fxSteps button').forEach((button,i,all)=>button.onclick=()=>{
+ all.forEach((item,j)=>{item.setAttribute('aria-pressed',String(i===j));document.getElementById('fxResult').children[j].hidden=i!==j})
+});
 const EN = {
+ "midLab":"Lab snapshot","midShow":"View technical evidence","midOpen":"Open original screenshot ↗",
+  "fxHint": "Select a step to explore the integration.",
+  "fxBadge": "IAM LAB",
+  "fxCard0": "Approved RITM",
+  "fxCard1": "Authenticated transfer",
+  "fxCard2": "Approval check",
+  "fxCard3": "Simulation record",
+  "fxCard4": "Requests and logs",
+
+  "fxStep0": "Approval",
+  "fxText0": "The flow starts with an approved request item (RITM) in ServiceNow. The approval stays linked to the access request.",
+  "fxStep1": "Transfer",
+  "fxText1": "In the lab, the transfer is triggered manually. MID Server forwards the RITM to the Flextrix API in an authenticated request.",
+  "fxStep2": "Validation",
+  "fxText2": "The API checks the approval evidence. Flextrix queries Microsoft Entra ID users, groups and memberships through Microsoft Graph.",
+  "fxStep3": "Storage",
+  "fxText3": "The database records the access simulation so the analyst can review the result later.",
+  "fxStep4": "Audit",
+  "fxText4": "In the app, the analyst reviews the request, approval evidence and simulation logs.",
+  "fxTitle": "Process flow",
+
   "backProjects": "← Back to projects",
   "detail0": "The application reads users, groups and memberships from Microsoft Entra ID (formerly Azure Active Directory) through the Microsoft Graph API. In the lab, the ServiceNow MID Server forwarded an approved RITM to the application API in a manually triggered submission. The app displays requests, approval evidence and access simulation logs.",
   "detail1": "The project involved building automations in Flow Designer and developing the web interface with TypeScript, JavaScript, HTML and CSS.",
@@ -257,8 +326,7 @@ const EN = {
   "shot5": "Access group selection",
   "shot6": "ServiceNow requests",
   "shot7": "Operations logs",
-  "shot8": "Process flow",
-  "shot9": "ServiceNow MID Server",
+
   "summary": "The tool was built to support IAM teams in their day-to-day work. Analysts receive approved ServiceNow request items (RITMs) and can simulate group access assignment, password resets, user creation and MFA re-registration directly in the app.",
   "technologies": "Technologies"
 };
@@ -289,6 +357,9 @@ document.getElementById('ptBtn').addEventListener('click',()=>setLanguage('pt'))
 document.getElementById('enBtn').addEventListener('click',()=>setLanguage('en'));
 let saved=null;try{saved=localStorage.getItem('portfolio-language');}catch(e){}
 if(saved==='en')setLanguage('en');
+function previewMid(){if(location.hash==='#mid-server') document.querySelectorAll('.fxSteps button')[1].click()}
+previewMid();
+window.addEventListener('hashchange',previewMid);
 </script>
 </body>
 </html>

@@ -58,6 +58,24 @@
     .project-page h2{font-size:20px;margin:22px 0 8px}
     .project-page .project-feature h2:first-child{margin-top:0}
     .project-page .actions{margin:0 0 24px}
+  
+.desk{scroll-margin-top:90px}
+.deskBox{background:radial-gradient(ellipse at top left,#142c50,transparent 75%),#141a24;border:1px solid #29466e;border-radius:18px;padding:clamp(14px,2vw,24px)}
+.deskNav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.deskNav button{background:#101723;border:1px solid #344965;border-radius:12px;color:#f4f8ff;font:inherit;font-weight:600;cursor:pointer;text-align:left;padding:16px}
+.deskNav button[aria-pressed=true]{background:linear-gradient(135deg,#153f78,#102647);border-color:#639fff}
+.deskNav svg,.deskNav small{color:#92bfff}
+.deskNav small{float:right}
+.deskNav span,.deskPanel b{display:block;margin-top:8px}
+.deskNav button:hover,.deskNav button:focus-visible{outline:2px solid #74afff}
+.deskPanel:not([hidden]){display:flex;align-items:center;gap:20px;justify-content:space-between;margin-top:20px;color:#c9daef;line-height:1.6;font-size:15px}
+.deskPanel b{color:#a7cdff;margin:0 0 4px}
+.deskPanel button{cursor:pointer;white-space:nowrap}
+@media(max-width:850px){.deskNav{grid-template-columns:repeat(2,1fr);gap:8px}.deskNav button{padding:10px;font-size:14px}.deskPanel:not([hidden]){align-items:start;flex-direction:column;gap:12px}}
+
+    .gallery-navigation .gallery-thumbnails{overflow-x:auto;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}
+    .gallery-thumbnails::-webkit-scrollbar{display:none}
+    .gallery-thumbnails .gallery-thumb{flex-shrink:0}
   </style>
 </head>
 <body>
@@ -66,12 +84,13 @@
     <div class="actions"><a class="btn" href="../../#projetos" data-i18n="backProjects">← Voltar aos projetos</a></div>
     <h1>Flextrix — IT Service Desk</h1>
     <div class="card project-feature">
-      <h2 data-i18n="objective">Objetivo</h2>
-      <p data-i18n="summary">Centraliza solicitações, incidentes, equipamentos e conhecimento em um portal ServiceNow. Automatiza a atribuição de notebooks e o encaminhamento de incidentes.</p>
-      <p data-i18n="fx">Plataforma de operações de TI desenvolvida em uma ServiceNow Personal Developer Instance, com portal corporativo e widgets personalizados, solicitações de TI, gestão de equipamentos e inventário, Base de Conhecimento e aplicação de incidentes com tabela própria no App Engine Studio. A Central de Operações reúne um Dashboard Executivo com indicadores por prioridade, categoria e status, além do acompanhamento de SLAs. No Flow Designer, desenvolvi automações para atribuir notebooks disponíveis aos solicitantes, atualizar os registros de ativos e direcionar automaticamente novos incidentes ao grupo responsável conforme a categoria (Hardware, Network ou Access), com tratamento para outras categorias.</p>
+      <h2 data-i18n="objective">Portal de atendimento em uma PDI do ServiceNow</h2>
+      <p data-i18n="summary">Criei o portal Flextrix do zero em uma instância pessoal de desenvolvimento do ServiceNow (Personal Developer Instance, ou PDI). Desenvolvi os widgets do Service Portal e reuni solicitações, equipamentos e artigos da Base de Conhecimento em um só lugar.</p>
+      <p data-i18n="fx">No App Engine Studio, criei uma aplicação com tabela própria para incidentes. No Flow Designer, automatizei a distribuição de notebooks e o encaminhamento de incidentes por categoria.</p>
       <h2 data-i18n="technologies">Tecnologias</h2><div class="taglist"><span class="tag">Service Portal</span><span class="tag">Flow Designer</span><span class="tag">Custom Tables</span><span class="tag">IT Asset Management</span><span class="tag">Widgets</span><span class="tag">Incident Management</span><span class="tag">SLA Monitoring</span><span class="tag">App Engine Studio</span><span class="tag">AngularJS</span><span class="tag">GlideRecordSecure</span></div>
 
     </div>
+    <section class="desk" id="construcao"><h2><span data-i18n="build">Como construí o Flextrix</span></h2><div class="deskBox"><div class="deskNav"><button aria-controls="desk0" aria-pressed="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v16H2z M2 9h20 M9 9v11"/></svg><small>01</small><span data-i18n="step0">Portal personalizado</span></button><button aria-controls="desk1" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H4z M2 20h20"/></svg><small>02</small><span data-i18n="step1">Entrega de notebooks</span></button><button aria-controls="desk2" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v10q0 5 5 5h11m-4-4 4 4-4 4M4 12l8-8h8m-4-3 4 3-4 4"/></svg><small>03</small><span data-i18n="step2">Triagem de incidentes</span></button><button aria-controls="desk3" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M8 16v-4m5 4V6m5 10V9"/></svg><small>04</small><span data-i18n="step3">Indicadores e SLAs</span></button></div><div class="deskPanel" id="desk0" ><div><b>Service Portal</b><span data-i18n="desc0">Criei widgets para que o usuário possa abrir solicitações, consultar equipamentos e buscar artigos de ajuda.</span></div><button class="btn primary" data-screen="1"><span data-i18n="see0">Ver portal</span> ↗</button></div><div class="deskPanel" id="desk1" hidden><div><b>Flow Designer</b><span data-i18n="desc1">O fluxo atribui um notebook disponível ao solicitante e atualiza o registro do ativo no inventário.</span></div><button class="btn primary" data-screen="5"><span data-i18n="see1">Ver automação</span> ↗</button></div><div class="deskPanel" id="desk2" hidden><div><b>Flow Designer · Assignment Group</b><span data-i18n="desc2">O fluxo define o grupo responsável conforme a categoria do incidente, com regras para Hardware, Network, Access e demais casos.</span></div><button class="btn primary" data-screen="6"><span data-i18n="see2">Ver regras</span> ↗</button></div><div class="deskPanel" id="desk3" hidden><div><b>Dashboard</b><span data-i18n="desc3">Montei um painel para acompanhar prazos e visualizar incidentes por prioridade, categoria e status.</span></div><button class="btn primary" data-screen="4"><span data-i18n="see3">Ver painel</span> ↗</button></div></div></section>
     <h2 data-i18n="galleryTitle">Capturas de tela</h2>
       <div class="gallery-widget" aria-label="Galeria de telas da Flextrix">
         <div class="screenshots" id="flextrixScreenshots">
@@ -165,6 +184,12 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
     gallery.thumbs.push(thumb);
     slide.querySelector('button').addEventListener('click',()=>openLightbox(gallery,index));
   });
+  function centerThumb(){
+    const strip=thumbsContainer.getBoundingClientRect();
+    const item=gallery.thumbs[active].getBoundingClientRect();
+    thumbsContainer.scrollLeft+=item.left-strip.left+(item.width-strip.width)/2;
+  }
+  new ResizeObserver(centerThumb).observe(thumbsContainer);
   function setSlide(index){
     active=(index+slides.length)%slides.length;
     slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));
@@ -172,6 +197,7 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
       thumb.classList.toggle('active',i===active);
       thumb.setAttribute('aria-pressed',String(i===active));
     });
+    centerThumb();
     count.textContent=`${active+1} / ${slides.length}`;
   }
   function refreshLabels(){
@@ -235,12 +261,31 @@ document.addEventListener('keydown',event=>{
   if(event.key==='-')setZoom(zoomScale/1.25);
 });
 
+document.querySelectorAll('.deskNav button').forEach((btn,i,all)=>btn.onclick=()=>all.forEach((el,j)=>{
+ el.setAttribute('aria-pressed',i===j);
+ document.getElementById('desk'+j).hidden=i!==j;
+}));
+document.querySelectorAll('[data-screen]').forEach(btn=>btn.onclick=()=>openLightbox(galleries[0],Number(btn.dataset.screen)));
 const EN = {
+  "build": "How I built Flextrix",
+  "step0": "Custom portal",
+  "desc0": "I built widgets for submitting requests, checking equipment and finding help articles.",
+  "see0": "View portal",
+  "step1": "Laptop assignment",
+  "desc1": "The flow assigns an available laptop to the requester and updates the inventory record.",
+  "see1": "View automation",
+  "step2": "Incident routing",
+  "desc2": "The flow selects the assignment group based on the incident category, with rules for Hardware, Network, Access and other cases.",
+  "see2": "View rules",
+  "step3": "Metrics and SLAs",
+  "desc3": "I built a dashboard to track SLAs and view incidents by priority, category and status.",
+  "see3": "View dashboard",
+
   "backProjects": "← Back to projects",
   "foot": "Built with a focus on technology, automation and solutions.",
-  "fx": "IT operations platform built in a ServiceNow Personal Developer Instance, featuring a corporate portal with custom widgets, IT requests, equipment and inventory management, a Knowledge Base, and an incident management application with a custom table created in App Engine Studio. The Operations Center includes an Executive Dashboard with incidents by priority, category and status, plus SLA monitoring. In Flow Designer, I built automations to assign available notebooks to requesters, update asset records, and automatically route new incidents to the responsible assignment group based on category (Hardware, Network or Access), with a fallback path for other categories.",
+  "fx": "I created an incident management app with a custom table in App Engine Studio. In Flow Designer, I automated laptop assignments and incident routing by category.",
   "galleryTitle": "Screenshots",
-  "objective": "Objective",
+  "objective": "Service portal built on a ServiceNow PDI",
   "projectCover": "Project cover",
   "s1": "Portal home page and Knowledge Base",
   "s2": "IT requests",
@@ -248,7 +293,7 @@ const EN = {
   "s4": "Operations Center — Executive Dashboard",
   "s5": "Flow Designer — Automatic notebook assignment",
   "s6": "Flow Designer — Automatic assignment group routing",
-  "summary": "Centralizes IT requests, incidents, equipment and knowledge in a ServiceNow portal. Automates notebook assignment and incident routing.",
+  "summary": "I built the Flextrix portal from scratch in a ServiceNow Personal Developer Instance (PDI). I developed custom Service Portal widgets and brought requests, equipment and knowledge articles together in one place.",
   "technologies": "Technologies"
 };
 const META = {"pt": {"title": "Flextrix — IT Service Desk | Gabriel Santos Grans", "desc": "Centraliza solicitações, incidentes, equipamentos e conhecimento em um portal ServiceNow. Automatiza a atribuição de notebooks e o encaminhamento de incidentes."}, "en": {"title": "Flextrix — IT Service Desk | Gabriel Santos Grans", "desc": "Centralizes IT requests, incidents, equipment and knowledge in a ServiceNow portal. Automates notebook assignment and incident routing."}};
