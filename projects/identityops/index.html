@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#101114" />
-  <meta name="description" content="Monitora o Microsoft Entra ID em modo somente leitura e reúne mudanças observadas em grupos de segurança, achados, saúde da sincronização e logs de auditoria." />
+  <meta name="description" content="Monitoramento do Microsoft Entra ID e laboratório de IAM com triagem de solicitações, detecção de anomalias e revisão de acessos assistida por IA." />
   <title>IdentityOps Platform | Gabriel Santos Grans</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <style>
@@ -60,25 +60,48 @@
     .project-page .actions{margin:0 0 24px}
       .gallery-thumbnails{justify-content:flex-start;overflow-x:auto;padding:4px}
     .gallery-thumb{flex:0 0 clamp(48px,8vw,96px);max-width:none}
+
+    .project-page.wrap{max-width:1160px}.io{margin:auto}
+    .io .lead{color:var(--soft);max-width:920px;font-size:17px;line-height:1.65;margin:0 0 14px}
+    .io .kicker{color:#83b6ff;font-weight:700;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+    .io h1{margin:8px 0 10px}
+    .io h2{font-size:clamp(20px,3vw,26px);margin:25px 0 12px}
+    .io a{color:#89bbff}
+    .io .introLinks,.io .choices,.io .rowTitle{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .io .introLinks{font-size:14px;gap:18px}
+    .io .rowTitle{justify-content:space-between}
+    .io .choices button{background:#141923;color:#c7d3e5;border:1px solid #344055;border-radius:20px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+    .io .choices button[aria-pressed=true]{background:#123976;color:#fff;border-color:#408cff}
+    .io .choices button:hover,.io :focus-visible{outline:2px solid #74adff;outline-offset:2px}
+    .io .diagram{border:1px solid #29466e;border-radius:18px;padding:clamp(15px,2.4vw,26px);background:radial-gradient(ellipse at 0 0,#142c50,transparent 75%),#141a24}
+    .io .chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;list-style:none;margin:20px 0 15px;padding:0}
+    .io .chain li{position:relative;padding:15px;background:#101723;border:1px solid #2c405e;border-radius:12px;font-size:14px;line-height:1.5;color:#c1ccde}
+    .io .chain li:not(:last-child)::after{position:absolute;content:'→';color:#72aaff;font-size:20px;right:-24px;top:calc(50% - 15px)}
+    .io svg{color:#72abff;flex:none}
+    .io strong{display:block;font-size:16px;color:#f1f5ff;margin:5px 0}
+    .io .explain{font-size:14px;color:#c9daef;line-height:1.6}
+    .io .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .io .features article{background:#171a21;border:1px solid #2b313e;padding:16px;border-radius:12px;font-size:14px;line-height:1.55;color:#bfc6d3}
+    .io .features strong{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+    .io details{margin-top:14px;padding:16px 18px;border:1px solid #303746;border-radius:12px}
+    .io summary{cursor:pointer;font-weight:650}
+    .io dl{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:11px;font-size:14px;margin:18px 0 0}
+    .io dt{color:#8cbbff}.io dd{margin:0;color:#d3dae6}
+    @media(max-width:830px){.io .chain,.io .features{grid-template-columns:1fr}.io .chain li:not(:last-child)::after{content:'↓';left:50%;top:auto;bottom:-28px}.io .chain li{padding:12px 14px 12px 52px}.io .chain svg{position:absolute;left:15px;top:18px}.io .chain strong{margin-top:0}.io .rowTitle{align-items:flex-start}.io .choices{gap:6px}.io .choices button{font-size:13px;padding:7px 10px}.io dl{grid-template-columns:1fr;gap:5px}.io dd{margin-bottom:8px}}
   </style>
 </head>
 <body>
   <header class="topbar"><div class="wrap nav"><a class="brand" href="../../#inicio">GABRIEL<span>.</span>GRANS</a><div class="lang-switch" aria-label="Language selector"><button type="button" id="ptBtn" class="active" aria-pressed="true">PT-BR</button><button type="button" id="enBtn" aria-pressed="false">EN</button></div></div></header>
   <main class="wrap project-page">
     <div class="actions"><a class="btn" href="../../#projetos" data-i18n="backProjects">← Voltar aos projetos</a><a class="btn" href="https://github.com/GabrielGrans/identityops-platform" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-    <h1>IdentityOps Platform</h1>
-    <div class="card project-feature">
-      <h2 data-i18n="objective">Objetivo</h2>
-      <p data-i18n="summary">Criei o IdentityOps Platform para centralizar o monitoramento de identidades e acessos no Microsoft Entra ID (antigo Azure Active Directory). A plataforma reúne dashboards, análises, indicadores de sincronização e logs de auditoria para equipes de IAM.</p>
-      <p data-i18n="detail0">A sincronização usa o Microsoft Graph em modo somente leitura. O diretório permite consultar usuários, grupos e associações atuais. Os dashboards mostram inclusões e remoções de membros diretos observadas em grupos de segurança e destacam os grupos com mais mudanças.</p>
-      <p data-i18n="detail1">A plataforma compara coletas do diretório e registra quando cada mudança foi observada. O histórico cobre as diferenças visíveis entre coletas. Alterações feitas e revertidas nesse intervalo ficam fora desse histórico.</p>
-      <h2 data-i18n="technologies">Tecnologias</h2><div class="taglist"><span class="tag">Microsoft Entra ID</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
-    </div>
-    <h2 data-i18n="galleryTitle">Capturas de tela</h2>
+<div class="io"><div class="kicker"><span data-i18n="ey">Governança de identidades · Beta 3</span></div><h1>IdentityOps Platform</h1><div class="lead"><span data-i18n="overview">Desenvolvi o IdentityOps para identificar mudanças de acesso no Microsoft Entra ID. A integração somente leitura com o Microsoft Graph compara coletas de grupos de segurança e registra quando cada alteração foi observada.</span></div><div class="introLinks"><a href="#galeria"><span data-i18n="see">Ver as 9 telas ↓</span></a><a href="https://github.com/GabrielGrans/identityops-platform/releases/tag/v2.0.0-beta.3"><span data-i18n="release">Baixar a Beta 3 ↗</span></a></div><h2 data-i18n="automation">IA e automação de acessos</h2><div class="diagram"><div class="rowTitle"><b><span data-i18n="sim">Arquitetura do laboratório · Dados fictícios</span></b><div class="choices"><button type="button" aria-pressed="true" aria-controls="flow0"><span data-i18n="choice0">Revisão</span></button><button type="button" aria-pressed="false" aria-controls="flow1"><span data-i18n="choice1">Triagem</span></button><button type="button" aria-pressed="false" aria-controls="flow2"><span data-i18n="choice2">Anomalias</span></button></div></div><div id="flow0"><ol class="chain"><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg><strong data-i18n="head00">Consulta</strong><span data-i18n="body00">O que fazer após 102 dias sem uso?</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><strong data-i18n="head01">Recuperação · RAG</strong><span data-i18n="body01">A busca por termos encontra a política IAM-03.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong data-i18n="head02">LLM local · Qwen 2.5</strong><span data-i18n="body02">O modelo gera uma orientação com trechos aprovados da política.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5"/></svg><strong data-i18n="head03">Decisão humana</strong><span data-i18n="body03">O gestor confirma a necessidade do acesso e registra a justificativa.</span></li></ol><div class="explain"><span data-i18n="note0">A consulta envia apenas o código da política ao servidor local. O Qwen 2.5 1.5B é opcional. Sem ele, a fonte continua disponível para leitura.</span></div></div><div id="flow1" hidden><ol class="chain"><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg><strong data-i18n="head10">Solicitação</strong><span data-i18n="body10">Lia cria pagamentos e pede acesso para aprová-los.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong data-i18n="head11">Naive Bayes</strong><span data-i18n="body11">O classificador identifica um pedido de concessão.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5"/></svg><strong data-i18n="head12">Conflito de funções</strong><span data-i18n="body12">A regra IAM-01 sinaliza que as funções são incompatíveis.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM6 9v9h9M15 3h6v6h-6zM9 6h6"/></svg><strong data-i18n="head13">Revisão financeira</strong><span data-i18n="body13">O agente encaminha o caso para a fila do responsável financeiro.</span></li></ol><div class="explain"><span data-i18n="note1">A fila é simulada. O parecer humano e a sugestão do agente ficam registrados separadamente no JSON.</span></div></div><div id="flow2" hidden><ol class="chain"><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5m0 14h18M6 14l4-5 4 3 6-8M16 4h4v4"/></svg><strong data-i18n="head20">Sinais de acesso</strong><span data-i18n="body20">Rui teve oito acessos fora do turno em uma semana.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><strong data-i18n="head21">Referência</strong><span data-i18n="body21">O laboratório usa 24 semanas fictícias de atividade.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><strong data-i18n="head22">Detecção · k-NN</strong><span data-i18n="body22">A distância média aos três vizinhos mais próximos supera o limite.</span></li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5"/></svg><strong data-i18n="head23">Investigação</strong><span data-i18n="body23">O analista verifica os registros e o contexto do chamado.</span></li></ol><div class="explain"><span data-i18n="note2">O painel acompanha alertas pendentes e o tempo médio entre triagem e parecer. Um alerta orienta a investigação e não revoga permissões.</span></div></div></div><div class="features"><article><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM6 9v9h9M15 3h6v6h-6zM9 6h6"/></svg><span data-i18n="label0">Ciclo de vida · JML</span></strong><span data-i18n="info0">Simulo admissões, mudanças de área e desligamentos. O gestor compara as permissões antes e depois da proposta.</span></article><article><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM8 11l3 3 5-5"/></svg><span data-i18n="label1">Recertificação · IGA</span></strong><span data-i18n="info1">O k-NN recomenda uma ação. As regras de segregação de funções prevalecem e a decisão humana gera uma trilha de auditoria.</span></article><article><strong><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span data-i18n="label2">Segurança de IA</span></strong><span data-i18n="info2">Filtros procuram dados pessoais, credenciais e instruções suspeitas. O modelo só recebe contexto do catálogo e não altera o diretório.</span></article></div><details><summary><span data-i18n="stack">Arquitetura e tecnologias</span></summary><dl><dt data-i18n="stack0">Aplicação</dt><dd>React · TypeScript · Vite · Tauri · Rust</dd><dt data-i18n="stack1">Backend</dt><dd>Python · FastAPI · SQLAlchemy · PostgreSQL</dd><dt data-i18n="stack2">Identidade</dt><dd>Microsoft Entra ID · Microsoft Graph · JWT · Argon2 · RBAC</dd><dt data-i18n="stack3">Laboratório</dt><dd>SQLite · Qwen 2.5 · RAG · Naive Bayes · k-NN</dd><dt data-i18n="stack4">Testes e entrega</dt><dd>Docker Compose · GitHub Actions · pytest · Playwright</dd></dl></details></div>
+    <h2 id="galeria" data-i18n="galleryTitle">Capturas de tela</h2>
       <div class="gallery-widget" aria-label="Galeria de telas">
         <div class="screenshots" id="flextrixScreenshots">
           <figure class="shot active cover-slide"><button type="button" aria-label="Ampliar Capa do projeto"><img src="../../identityops-capa.png" alt="Capa do projeto" loading="lazy"></button><figcaption data-i18n="shot0">Capa do projeto</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Login"><img src="../../identityops-login.png" alt="Login" loading="lazy"></button><figcaption data-i18n="shot1">Login</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Ampliar Revisão de acessos e painel de anomalias"><img src="./access-review.webp" alt="Revisão de acessos e painel de anomalias" loading="lazy"></button><figcaption data-i18n="shot-review">Revisão de acessos e painel de anomalias</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Ampliar Criação de campanha de recertificação de acessos"><img src="./access-recertification.webp" alt="Criação de campanha de recertificação de acessos" loading="lazy"></button><figcaption data-i18n="shot-recertification">Criação de campanha de recertificação de acessos</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Página inicial"><img src="../../Identity-Ops-Home.png" alt="Página inicial" loading="lazy"></button><figcaption data-i18n="shot2">Página inicial</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Visão geral das análises"><img src="../../Identity-Ops-Analytics.png" alt="Visão geral das análises" loading="lazy"></button><figcaption data-i18n="shot4">Visão geral das análises</figcaption></figure>
           <figure class="shot"><button type="button" aria-label="Ampliar Análise de grupos de acesso"><img src="../../Identity-Ops-Analytics-Acess-Group.png" alt="Análise de grupos de acesso" loading="lazy"></button><figcaption data-i18n="shot5">Análise de grupos de acesso</figcaption></figure>
@@ -89,7 +112,7 @@
           <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Tela anterior">‹</button>
           <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Escolher tela"></div>
           <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Próxima tela">›</button>
-          <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 7</span>
+          <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 9</span>
         </div>
       </div>
 
@@ -174,12 +197,16 @@ function makeGallery(slidesId,thumbsId,countId,prevId,nextId){
       thumb.classList.toggle('active',i===active);
       thumb.setAttribute('aria-pressed',String(i===active));
     });
+    const thumb=gallery.thumbs[active];
+    if(thumb)thumbsContainer.scrollLeft=thumb.offsetLeft-gallery.thumbs[0].offsetLeft-(thumbsContainer.clientWidth-thumb.offsetWidth)/2;
     count.textContent=`${active+1} / ${slides.length}`;
   }
   function refreshLabels(){
     const en=document.documentElement.lang==='en';
     gallery.thumbs.forEach((thumb,i)=>{
       const caption=slides[i].querySelector('figcaption').textContent.trim();
+      slides[i].querySelector('img').alt=caption;
+      slides[i].querySelector('button').setAttribute('aria-label',(en?'Enlarge ':'Ampliar ')+caption);
       thumb.setAttribute('aria-label',(en?'Show ':'Mostrar ')+caption);
     });
   }
@@ -237,10 +264,71 @@ document.addEventListener('keydown',event=>{
   if(event.key==='-')setZoom(zoomScale/1.25);
 });
 
+const options = document.querySelectorAll('.io .choices button');
+options.forEach(button=>button.addEventListener('click',()=>{
+  options.forEach(item=>{
+    item.setAttribute('aria-pressed',String(item===button));
+    document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+  });
+}));
 const EN = {
+
+  "ey": "Identity governance · Beta 3",
+  "overview": "I built IdentityOps to track access changes in Microsoft Entra ID. A read-only Microsoft Graph integration compares security group snapshots and records when each change was observed.",
+  "see": "View all 9 screens ↓",
+  "release": "Download Beta 3 ↗",
+  "automation": "AI & Intelligent Automation",
+  "sim": "Lab architecture · Synthetic data",
+  "choice0": "Review",
+  "choice1": "Triage",
+  "choice2": "Anomalies",
+  "head00": "Query",
+  "body00": "What should happen after 102 days of inactivity?",
+  "head01": "Retrieval · RAG",
+  "body01": "Keyword search retrieves policy IAM-03.",
+  "head02": "Local LLM · Qwen 2.5",
+  "body02": "The model generates guidance from approved policy excerpts.",
+  "head03": "Human decision",
+  "body03": "The manager checks whether access is still needed and records the rationale.",
+  "note0": "Only the policy ID goes to the local server. Qwen 2.5 1.5B is optional. The policy remains available without it.",
+  "head10": "Request",
+  "body10": "Lia creates payments and requests approval rights.",
+  "head11": "Naive Bayes",
+  "body11": "The classifier identifies an access grant request.",
+  "head12": "Conflicting duties",
+  "body12": "IAM-01 flags the two duties as incompatible.",
+  "head13": "Finance review",
+  "body13": "The agent routes the case to the finance reviewer.",
+  "note1": "The queue is simulated. The JSON export records the human decision separately from the agent’s suggestion.",
+  "head20": "Access signals",
+  "body20": "Rui signed in outside his shift eight times in a week.",
+  "head21": "Baseline",
+  "body21": "The lab uses 24 weeks of synthetic activity.",
+  "head22": "Detection · k-NN",
+  "body22": "The mean distance to the three nearest neighbors exceeds the threshold.",
+  "head23": "Investigation",
+  "body23": "The analyst reviews the logs and the request context.",
+  "note2": "The dashboard tracks pending alerts and mean time from triage to review. Alerts guide investigation and never revoke access.",
+  "label0": "Identity lifecycle · JML",
+  "info0": "I simulate onboarding, transfers and offboarding. Managers compare existing and proposed permissions.",
+  "label1": "Access certification · IGA",
+  "info1": "A k-NN model recommends an action. Segregation-of-duties rules take precedence and the human decision creates an audit trail.",
+  "label2": "AI security",
+  "info2": "Filters check for personal data, credentials and suspicious instructions. The policy model only receives catalog context and cannot change the directory.",
+  "stack": "Architecture and technologies",
+  "stack0": "Application",
+  "stack1": "Backend",
+  "stack2": "Identity",
+  "stack3": "Lab",
+  "stack4": "Testing and delivery"
+,
+
+  "shot-review": "Access Review Lab and anomaly dashboard",
+  "shot-recertification": "Creating an access recertification campaign",
+
   "backProjects": "← Back to projects",
-  "detail0": "Synchronization uses Microsoft Graph in read-only mode. The directory shows current users, groups and memberships. Dashboards show observed additions and removals of direct security group members and highlight the groups with the most changes.",
-  "detail1": "The platform compares directory snapshots and records when each change was observed. The history covers differences visible between collections. Changes made and reversed between collections fall outside that history.",
+  "detail0": "In the lab, a Naive Bayes classifier identifies the intent of each request. Segregation-of-duties rules flag conflicts and route requests for human review. The dashboard tracks access anomalies and elapsed time from triage to review.",
+  "detail1": "I simulate onboarding, transfers and offboarding using fictional data. During recertification, k-NN suggests an action and a local Qwen model can explain the relevant policy. The reviewer records a decision and rationale without changing the live directory.",
   "foot": "Built with a focus on technology, automation and solutions.",
   "galleryTitle": "Screenshots",
   "objective": "Objective",
@@ -251,10 +339,10 @@ const EN = {
   "shot5": "Access group analytics",
   "shot6": "Microsoft Entra ID sync",
   "shot7": "Audit logs",
-  "summary": "I built IdentityOps Platform to centralize identity and access monitoring in Microsoft Entra ID (formerly Azure Active Directory). It brings dashboards, analytics, sync health and audit logs together for IAM teams.",
+  "summary": "I built IdentityOps to track access changes in Microsoft Entra ID and identify permissions that need review. The Microsoft Graph integration is read-only.",
   "technologies": "Technologies"
 };
-const META = {"pt": {"title": "IdentityOps Platform | Gabriel Santos Grans", "desc": "Monitora o Microsoft Entra ID em modo somente leitura e reúne mudanças observadas em grupos de segurança, achados, saúde da sincronização e logs de auditoria."}, "en": {"title": "IdentityOps Platform | Gabriel Santos Grans", "desc": "Monitors Microsoft Entra ID in read-only mode and surfaces observed security group changes, findings, sync health and audit logs."}};
+const META = {"pt": {"title": "IdentityOps Platform | Gabriel Santos Grans", "desc": "Monitoramento do Microsoft Entra ID e laboratório de IAM com triagem de solicitações, detecção de anomalias e revisão de acessos assistida por IA."}, "en": {"title": "IdentityOps Platform | Gabriel Santos Grans", "desc": "Microsoft Entra ID monitoring and an IAM lab for request triage, anomaly detection and AI-assisted access reviews."}};
 const nodes=[...document.querySelectorAll('[data-i18n]')];
 nodes.forEach(el=>{el.dataset.pt=el.innerHTML;});
 function setLanguage(lang){
