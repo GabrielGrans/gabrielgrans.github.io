@@ -57,7 +57,27 @@
     .corporate-heading{margin:32px 0 0}
     @media(max-width:850px){.portfolio-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.portfolio-projects{grid-template-columns:1fr}}
-  </style>
+  
+    .project-cover{container-type:inline-size;display:grid;place-content:center;justify-items:center;gap:0;position:relative;overflow:hidden;color:white;background:linear-gradient(145deg,#0c1a30,#17365c);--accent:#82caff}
+    .project-cover.ops{background:linear-gradient(145deg,#101114,#21171b);--accent:#ff685d}
+    .project-cover::before,.project-cover::after{content:"";position:absolute;width:112%;height:75%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50%;background:color-mix(in srgb,var(--accent) 9%,transparent);transform:rotate(-15deg)}
+    .project-cover::before{right:40%;bottom:80%}
+    .project-cover::after{left:38%;top:80%}
+    .project-cover .brand-row{display:flex;align-items:center;justify-content:center;gap:3cqi}
+    .brand-row svg{width:12cqi;height:12cqi;color:var(--accent)}
+    .project-cover .brand-name{font-size:4cqi;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+    .project-cover .brand-title{font-size:9cqi;font-weight:750;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}
+    .ops .brand-title{font-size:12cqi}
+    .ops .brand-title span{color:var(--accent)}
+    .project-cover>div+div{margin-top:2cqi}
+    .project-cover .itsm{display:flex;align-items:center;gap:2cqi;background:white;color:#102b42;padding:1.4cqi 3cqi;border-radius:2cqi;font:bold 4cqi/1.2 Arial,sans-serif;z-index:1}
+    .project-cover .itsm img{width:32cqi;height:auto}
+    .itsm b{border-left:1px solid #bccad6;padding-left:2cqi}
+    .project-cover .integration{gap:1.4cqi;font-size:3.9cqi;white-space:nowrap;letter-spacing:-.025em}
+    .integration span{color:#1768bd;font-size:5cqi;line-height:1;margin:0 .6cqi}
+    .integration svg{width:5cqi;height:5cqi}
+    .project-cover .integration img{width:30cqi}
+</style>
 </head>
 <body>
   <header class="topbar"><div class="wrap nav"><a class="brand" href="#inicio">GABRIEL<span>.</span>GRANS</a><nav class="navlinks" id="navlinks"><a data-i18n="nav1" href="#sobre">Sobre</a><a data-i18n="nav2" href="#conhecimentos">Conhecimentos</a><a data-i18n="nav3" href="#experiencia">Experiência</a><a data-i18n="nav4" href="#projetos">Projetos</a><a data-i18n="nav5" href="#formacao">Formação</a><a data-i18n="nav6" href="#contato">Contato</a></nav><div class="nav-actions"><div class="lang-switch" aria-label="Language selector"><button type="button" id="ptBtn" class="active" aria-pressed="true">PT-BR</button><button type="button" id="enBtn" aria-pressed="false">EN</button></div><button class="menu" id="menuBtn" aria-label="Menu">Menu</button></div></div></header>
@@ -97,23 +117,23 @@
     <section id="projetos"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-i18n="eb4">04 / Aplicação prática</div><h2 data-i18n="h4t">Projetos</h2></div></div>
       <div class="portfolio-projects">
         <article class="card project-feature portfolio-card">
-          <img class="project-cover" src="./flextrix-it-service-desk-capa.png" alt="" loading="lazy">
-          <div class="project-label" data-i18n="flextrix-label">Service Desk e gestão de ativos</div>
+          <div class="project-cover" aria-hidden="true"><div class="brand-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-4 M4 12h4v6H5a1 1 0 0 1-1-1z M20 12h-4v6h4"/></svg><span class="brand-name">FLEXTRIX</span></div><div class="brand-title">IT Service Desk</div><div class="itsm"><img src="./servicenow-logo.png" alt=""> <b>ITSM</b></div></div>
+          <div class="project-label" data-i18n="flextrix-label">ServiceNow ITSM e gestão de ativos</div>
           <h3>Flextrix — IT Service Desk</h3>
           <p data-i18n="flextrix-summary">Centraliza solicitações, incidentes, equipamentos e conhecimento em um portal ServiceNow. Automatiza a atribuição de notebooks e o encaminhamento de incidentes.</p>
           <div class="taglist"><span class="tag">ServiceNow PDI</span><span class="tag">Service Portal</span><span class="tag">Flow Designer</span></div>
           <div class="actions"><a class="btn primary" href="./projects/flextrix/" data-i18n="explore">Explorar projeto</a></div>
         </article>
         <article class="card project-feature portfolio-card">
-          <img class="project-cover" src="./flextrix-identity-access-capa.png" alt="" loading="lazy">
-          <div class="project-label" data-i18n="flextrix-access-label">Operações de acesso e ServiceNow</div>
+          <div class="project-cover" aria-hidden="true"><div class="brand-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><span class="brand-name">FLEXTRIX</span></div><div class="brand-title">Identity &amp; Access</div><div class="itsm integration"><img src="./servicenow-logo.png" alt=""><span>+</span><svg viewBox="0 0 20 20" width="18" height="18"><path fill="#f35325" d="M0 0h9v9H0z"/><path fill="#81bc06" d="M11 0h9v9h-9z"/><path fill="#05a6f0" d="M0 11h9v9H0z"/><path fill="#ffba08" d="M11 11h9v9h-9z"/></svg>Microsoft Entra ID</div></div>
+          <div class="project-label" data-i18n="flextrix-access-label">Integração ServiceNow + Microsoft Entra ID</div>
           <h3>Flextrix Identity &amp; Access</h3>
-          <p data-i18n="flextrix-access-summary">Reúne identidades e grupos do Microsoft Entra ID, chamados aprovados do ServiceNow e registros de simulação em um fluxo de operações de acesso.</p>
+          <p data-i18n="flextrix-access-summary">Desenvolvi um app que conecta chamados aprovados no ServiceNow a usuários e grupos do Microsoft Entra ID. Em laboratório, usei o MID Server e o Microsoft Graph para simular concessões de acesso e registrar evidências.</p>
           <div class="taglist"><span class="tag">Microsoft Entra ID</span><span class="tag">ServiceNow MID Server</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
           <div class="actions"><a class="btn primary" href="./projects/flextrix-access/" data-i18n="explore">Explorar projeto</a><a class="btn" href="https://github.com/GabrielGrans/flextrix-access-project" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </article>
         <article class="card project-feature portfolio-card">
-          <img class="project-cover" src="./identityops-capa.png" alt="" loading="lazy">
+          <div class="project-cover ops" aria-hidden="true"><div class="brand-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1 2 6.5v11L12 23l10-5.5v-11Z"/><path stroke="white" d="M15.5 8.5A5 5 0 1 0 17 12h-4"/></svg><span class="brand-name">GRANS ENTERPRISE</span></div><div class="brand-title">Identity<span>Ops</span></div></div>
           <div class="project-label" data-i18n="identityops-label">Governança de identidades e automação</div>
           <h3>IdentityOps Platform</h3>
           <p data-i18n="identityops-summary">Integrei o Microsoft Entra ID a uma plataforma de IAM e criei um laboratório com LLM local, RAG e Machine Learning para simular a triagem de solicitações, detectar anomalias e revisar acessos.</p>
@@ -210,9 +230,9 @@ const EN = {
   "eb6": "06 / Let’s talk",
   "el": "Academic background",
   "explore": "Explore project",
-  "flextrix-access-label": "Access operations and ServiceNow",
-  "flextrix-access-summary": "Brings Microsoft Entra ID identities and groups, approved ServiceNow requests and simulation records into an access operations workflow.",
-  "flextrix-label": "Service Desk and asset management",
+  "flextrix-access-label": "ServiceNow + Microsoft Entra ID integration",
+  "flextrix-access-summary": "I built an app that connects approved ServiceNow requests to Microsoft Entra ID users and groups. In the lab, I used MID Server and Microsoft Graph to simulate access grants and log evidence.",
+  "flextrix-label": "ServiceNow ITSM and asset management",
   "flextrix-summary": "Centralizes IT requests, incidents, equipment and knowledge in a ServiceNow portal. Automates notebook assignment and incident routing.",
   "foot": "Built with a focus on technology, automation and solutions.",
   "h1t": "About me",
